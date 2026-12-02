@@ -28,6 +28,16 @@ The receipt describes the historical scope of the two publications. A `NO_MATCH`
 
 Version 1 handles full expansions for one product. It requires exact lot codes and month-level expiration dates. Notices with scope corrections, merged cells, unsupported scope columns, or required attachments need separate review. [GenLayer Equivalence Principle](https://docs.genlayer.com/developers/intelligent-contracts/equivalence-principle)
 
+## Verified Studionet deployment
+
+The FDA comparison and lot queries below were verified against finalized state on GenLayer Studionet. The saved receipt contains six original and eight revised UPC, lot, and expiration combinations. [Deployed contract in GenLayer Explorer](https://explorer-studio.genlayer.com/address/0x4392E94A637Bd1816C5E806B36CBDCd2ac1b69D3)
+
+Use this comparison ID with `get_comparison` or `compare_lot` on that deployment.
+
+```text
+56f6361bd5dfb0e2c3ab0c49c60ac974ee6d816d72f83d46ba344f52588151bf
+```
+
 ## Reproduce the demo
 
 Register the March 27 and April 10, 2026 FDA pages using these slugs. [Original FDA notice][original] · [Expanded FDA notice][revised]
@@ -42,6 +52,7 @@ Read `compare_lot` using the comparison ID returned by the registration transact
 | UPC | Lot | Expiration | Expected |
 | --- | --- | --- | --- |
 | `693465000083` | `25E04` | `05/27` | `NEWLY_COVERED` |
+| `693465524114` | `25E04` | `05/27` | `NEWLY_COVERED` |
 | `693465000083` | `25E04-B` | `05/27` | `ALREADY_COVERED` |
 | `693465000090` | `25E04` | `05/27` | `NO_MATCH` |
 | `693465000083` | `25E04` | Empty | `REVIEW_REQUIRED` |
